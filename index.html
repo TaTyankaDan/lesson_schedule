@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Расписание для учителя начальной школы</title>
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка с названием расписания -->
+        <div class="header">
+            <h1>📚 Расписание занятий</h1>
+            <div class="schedule-title-section">
+                <input type="text" id="teacherName" class="title-input" placeholder="Учитель" value="" maxlength="50">
+                <span class="title-separator">•</span>
+                <input type="text" id="className" class="title-input" placeholder="Класс" value="" maxlength="10">
+            </div>
+        </div>
+
+        <!-- Блок добавления предметов -->
+        <div class="subjects-section">
+            <div class="section-header">
+                <h2>📋 Предметы</h2>
+                <div class="hours-info" id="totalHoursInfo">
+                    <span class="hours-used">0</span>/<span class="hours-total">40</span> часов
+                </div>
+            </div>
+
+            <!-- Компактная форма добавления -->
+            <div class="add-subject-compact">
+                <div class="compact-form-row">
+                    <input type="text" id="subjectName" class="compact-input" placeholder="Название предмета" maxlength="20" autocomplete="off">
+                    
+                    <div class="compact-controls">
+                        <div class="compact-hours">
+                            <button class="hours-btn" id="hoursMinus">−</button>
+                            <span id="hoursValue">4</span>
+                            <button class="hours-btn" id="hoursPlus">+</button>
+                        </div>
+
+                        <div class="compact-color">
+                            <input type="color" id="subjectColor" value="#416d92" title="Выбрать цвет">
+                        </div>
+
+                        <div class="compact-complexity">
+                            <select id="subjectComplexity" class="complexity-select">
+                                <option value="1">🌟 Легкий</option>
+                                <option value="2" selected>⭐️ Средний</option>
+                                <option value="3">⚡️ Сложный</option>
+                            </select>
+                        </div>
+
+                        <button class="add-btn" id="addSubjectBtn">➕</button>
+                    </div>
+                </div>
+
+                <!-- Быстрые подсказки -->
+                <div class="quick-tips" id="quickTips">
+                    Нажмите Enter, чтобы добавить
+                </div>
+            </div>
+
+            <!-- Список предметов -->
+            <div id="subjectsList" class="subjects-list">
+                <!-- предметы будут добавляться сюда -->
+            </div>
+        </div>
+
+        <!-- Панель управления -->
+        <div class="control-panel">
+            <div class="mode-buttons">
+                <button class="mode-btn active" id="manualModeBtn">✏️ Ручной</button>
+                <button class="mode-btn" id="autoModeBtn">🤖 Авто</button>
+                <button class="mode-btn" id="generateBtn">🔄 Сгенерировать</button>
+            </div>
+            <button class="btn export-btn" id="exportPdfBtn">📄 PDF</button>
+        </div>
+
+        <!-- Информация о режиме -->
+        <div class="mode-info">
+            <span class="mode-indicator" id="modeIndicator">⚙️ Ручной режим</span>
+            <span class="schedule-stats" id="scheduleStats">0/40 занято</span>
+        </div>
+
+        <!-- Таблица расписания (8 уроков) -->
+        <div class="schedule-wrapper">
+            <table class="schedule-table" id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th class="lesson-col">Урок</th>
+                        <th>Пн</th>
+                        <th>Вт</th>
+                        <th>Ср</th>
+                        <th>Чт</th>
+                        <th>Пт</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody">
+                    <!-- строки с 1 по 8 урок будут сгенерированы js -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Информационная подсказка -->
+        <div class="info-box" id="infoBox">
+            <strong>💡 Подсказка:</strong> Добавьте предметы, чтобы начать. В ручном режиме можно закреплять ячейки 🔒.
+        </div>
+    </div>
+
+    <!-- Подключение библиотек -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <!-- Подключение скрипта -->
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>

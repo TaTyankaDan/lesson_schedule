@@ -1,0 +1,530 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: rgb(214, 212, 223);
+    color: rgb(30, 45, 66);
+    line-height: 1.4;
+    min-height: 100vh;
+    padding: 10px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Основной контейнер */
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+    background-color: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(30, 45, 66, 0.15);
+    padding: 16px;
+}
+
+/* Шапка */
+.header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    color: rgb(30, 45, 66);
+    margin-bottom: 8px;
+    border-left: 6px solid rgb(65, 109, 146);
+    padding-left: 12px;
+}
+
+.schedule-title-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgb(214, 212, 223);
+    padding: 12px;
+    border-radius: 20px;
+    flex-wrap: wrap;
+}
+
+.title-input {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    font-size: 1rem;
+    background-color: white;
+    transition: all 0.2s;
+}
+
+.title-input:focus {
+    outline: none;
+    border-color: rgb(65, 109, 146);
+}
+
+.title-separator {
+    color: rgb(65, 109, 146);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.icon-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(65, 109, 146);
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+/* Секция предметов */
+.subjects-section {
+    background-color: rgb(214, 212, 223);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-header h2 {
+    font-size: 1.2rem;
+    color: rgb(30, 45, 66);
+}
+
+.hours-info {
+    background-color: rgb(133, 178, 211);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.hours-used {
+    color: rgb(30, 45, 66);
+    font-size: 1.1rem;
+}
+
+.hours-total {
+    color: rgb(65, 109, 146);
+}
+
+/* Компактная форма добавления */
+.add-subject-compact {
+    background-color: white;
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.compact-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.compact-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid rgb(214, 212, 223);
+    border-radius: 30px;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.compact-input:focus {
+    outline: none;
+    border-color: rgb(65, 109, 146);
+}
+
+.compact-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.compact-hours {
+    display: flex;
+    align-items: center;
+    background-color: rgb(214, 212, 223);
+    border-radius: 30px;
+    padding: 4px;
+}
+
+.hours-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgb(65, 109, 146);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.hours-btn:active {
+    background-color: rgb(133, 178, 211);
+    color: white;
+}
+
+#hoursValue {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.compact-color input {
+    width: 48px;
+    height: 48px;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+}
+
+.compact-color input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.compact-color input::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.compact-complexity {
+    flex: 1;
+    min-width: 120px;
+}
+
+.complexity-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid rgb(214, 212, 223);
+    border-radius: 30px;
+    font-size: 0.95rem;
+    background-color: white;
+    cursor: pointer;
+}
+
+.add-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    background-color: rgb(65, 109, 146);
+    color: white;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.add-btn:active {
+    transform: scale(0.95);
+    background-color: rgb(30, 45, 66);
+}
+
+.quick-tips {
+    font-size: 0.85rem;
+    color: rgb(136, 123, 130);
+    margin-top: 8px;
+    padding-left: 8px;
+}
+
+/* Список предметов */
+.subjects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.subject-chip {
+    background-color: white;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.subject-chip:hover {
+    border-color: rgb(133, 178, 211);
+}
+
+.subject-color {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.subject-info {
+    flex: 1;
+}
+
+.subject-name {
+    font-weight: 600;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.subject-meta {
+    font-size: 0.85rem;
+    color: rgb(136, 123, 130);
+    display: flex;
+    gap: 12px;
+}
+
+.complexity-badge {
+    padding: 2px 8px;
+    border-radius: 20px;
+    background-color: rgb(214, 212, 223);
+    font-size: 0.8rem;
+}
+
+.complexity-badge.easy {
+    background-color: #8cc084;
+    color: white;
+}
+
+.complexity-badge.medium {
+    background-color: #f0c45a;
+    color: white;
+}
+
+.complexity-badge.hard {
+    background-color: #e06b6b;
+    color: white;
+}
+
+.remove-subject {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: none;
+    font-size: 1.5rem;
+    color: rgb(136, 123, 130);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.remove-subject:active {
+    background-color: rgba(224, 107, 107, 0.2);
+    color: #e06b6b;
+}
+
+/* Панель управления */
+.control-panel {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 12px 8px;
+    border: 2px solid rgb(133, 178, 211);
+    background-color: white;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgb(30, 45, 66);
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.mode-btn.active {
+    background-color: rgb(133, 178, 211);
+    border-color: rgb(65, 109, 146);
+}
+
+.export-btn {
+    min-width: 70px;
+    padding: 12px 16px;
+    background-color: rgb(65, 109, 146);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Информация о режиме */
+.mode-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+
+.mode-indicator {
+    background-color: rgb(133, 178, 211);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.schedule-stats {
+    color: rgb(65, 109, 146);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Таблица расписания (8 уроков) */
+.schedule-wrapper {
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    border-radius: 16px;
+    border: 2px solid rgb(133, 178, 211);
+    background-color: white;
+    -webkit-overflow-scrolling: touch;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.schedule-table th {
+    background-color: rgb(133, 178, 211);
+    color: rgb(30, 45, 66);
+    font-weight: 600;
+    padding: 12px 4px;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 1px solid rgb(214, 212, 223);
+}
+
+.schedule-table td {
+    border: 1px solid rgb(214, 212, 223);
+    padding: 4px;
+    text-align: center;
+    vertical-align: middle;
+    background-color: white;
+    height: 52px;
+}
+
+.lesson-col {
+    background-color: rgb(214, 212, 223) !important;
+    font-weight: 600;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 50px;
+}
+
+.lesson-select {
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+    padding: 4px;
+    border: none;
+    background-color: transparent;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 500;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.lesson-select:focus {
+    outline: 3px solid rgb(65, 109, 146);
+    outline-offset: 2px;
+}
+
+/* Информационный блок */
+.info-box {
+    background-color: rgb(214, 212, 223);
+    padding: 14px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    border-left: 6px solid rgb(65, 109, 146);
+    margin-top: 16px;
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 24px;
+    color: rgb(136, 123, 130);
+    font-style: italic;
+    background-color: white;
+    border-radius: 16px;
+}
+
+/* Адаптивность */
+@media (max-width: 400px) {
+    .compact-controls {
+        gap: 4px;
+    }
+    
+    .mode-btn {
+        padding: 10px 4px;
+        font-size: 0.85rem;
+    }
+    
+    .subject-meta {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
